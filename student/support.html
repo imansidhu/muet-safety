@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c4587;--muted:#5c6b83;--border:#d9e2f1;--card:#eef3fb;--page:#f7f9fc;--white:#ffffff;--deep:#1c4587;--deep-2:#0f2c5c;--gold:#2f6fed;--navbar-blue:#1565c0;--font-display:"Fraunces",Georgia,serif;--font-body:"Inter",sans-serif;--r:16px;--r-sm:12px;--r-xs:10px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--page);min-height:100vh;display:flex;flex-direction:column;color:var(--ink)}
+a{color:var(--gold);text-decoration:none}
+.navbar{background:var(--navbar-blue);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;flex-shrink:0}
+.navbar-title{font-family:var(--font-display);color:var(--white);font-size:1.05rem;font-weight:600}
+.navbar-link{color:var(--white);font-size:0.875rem;font-weight:500;opacity:0.9}
+.navbar-link:hover{opacity:1;text-decoration:none}
+.main{flex:1;padding:32px 16px;max-width:800px;width:100%;margin:0 auto}
+.main h1{font-family:var(--font-display);font-size:1.45rem;font-weight:700;margin-bottom:6px}
+.subtitle{color:var(--muted);font-size:0.875rem;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.card p{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:10px}
+.card .phone{font-size:1.1rem;font-weight:700;color:var(--deep)}
+.badge{display:inline-block;background:var(--deep-soft);color:var(--deep);border-radius:99px;padding:4px 12px;font-size:0.72rem;font-weight:600;margin-bottom:10px}
+.footer{text-align:center;padding:20px 16px;font-size:0.75rem;color:var(--muted);flex-shrink:0}
+@media(max-width:480px){.navbar{padding:0 16px}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span class="navbar-title">Get Support</span></div>
+  <a href="dashboard.html" class="navbar-link">Back to Dashboard</a>
+</nav>
+
+<main class="main">
+  <h1>Support Services</h1>
+  <p class="subtitle">Confidential help is always available — you are not alone.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="badge">Confidential Counseling</span>
+      <h3>On-Campus Counselor</h3>
+      <p>Book a private session with a licensed counselor. Everything you share stays confidential.</p>
+      <div class="phone">+1 800 555 0190</div>
+    </div>
+    <div class="card">
+      <span class="badge">24/7 Helpline</span>
+      <h3>Safety Helpline</h3>
+      <p>Call any time, day or night. Trained support staff are ready to listen and help.</p>
+      <div class="phone">+1 800 555 0123</div>
+    </div>
+    <div class="card">
+      <span class="badge">Emergency</span>
+      <h3>Police &amp; Rescue</h3>
+      <p>If you are in immediate danger, call emergency services right away.</p>
+      <div class="phone" style="color:#ad3b3b">911</div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">Protection Against Harassment &middot; Confidential &middot; Free &middot; 24/7</footer>
+</body>
+</html>

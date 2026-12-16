@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c4587;--muted:#5c6b83;--border:#d9e2f1;--card:#eef3fb;--page:#f7f9fc;--white:#ffffff;--deep:#1c4587;--deep-2:#0f2c5c;--gold:#2f6fed;--navbar-blue:#1565c0;--font-display:"Fraunces",Georgia,serif;--font-body:"Inter",sans-serif;--r:16px;--r-sm:12px;--r-xs:10px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--page);min-height:100vh;display:flex;flex-direction:column;color:var(--ink)}
+a{color:var(--gold);text-decoration:none}
+.navbar{background:var(--navbar-blue);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;flex-shrink:0}
+.navbar-title{font-family:var(--font-display);color:var(--white);font-size:1.05rem;font-weight:600}
+.navbar-link{color:var(--white);font-size:0.875rem;font-weight:500;opacity:0.9}
+.navbar-link:hover{opacity:1;text-decoration:none}
+.main{flex:1;padding:32px 16px;max-width:800px;width:100%;margin:0 auto}
+.main h1{font-family:var(--font-display);font-size:1.45rem;font-weight:700;margin-bottom:6px}
+.subtitle{color:var(--muted);font-size:0.875rem;margin-bottom:24px}
+.empty{background:var(--white);border:1px dashed var(--border);border-radius:var(--r);padding:40px;text-align:center;color:var(--muted)}
+.case{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin-bottom:14px;box-shadow:0 1px 3px rgba(28,69,135,0.06)}
+.case-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.case-id{font-size:0.75rem;font-weight:700;color:var(--gold);letter-spacing:0.03em}
+.case-status{font-size:0.72rem;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--deep-soft);color:var(--deep)}
+.case-title{font-size:1rem;font-weight:700;margin-bottom:4px}
+.case-cat{font-size:0.78rem;color:var(--muted);margin-bottom:8px}
+.case-details{font-size:0.85rem;color:var(--muted);line-height:1.6}
+.case-date{font-size:0.75rem;color:var(--muted);margin-top:10px}
+.footer{text-align:center;padding:20px 16px;font-size:0.75rem;color:var(--muted);flex-shrink:0}
+@media(max-width:480px){.navbar{padding:0 16px}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span class="navbar-title">My Cases</span></div>
+  <a href="dashboard.html" class="navbar-link">Back to Dashboard</a>
+</nav>
+
+<main class="main">
+  <h1>My Cases</h1>
+  <p class="subtitle">Track the status of your submitted reports</p>
+  <div id="caseList"></div>
+  <div class="empty" id="emptyBox" style="display:none">
+    <p>You haven't submitted any reports yet.</p>
+    <p style="margin-top:10px"><a href="report.html">Submit your first report &rarr;</a></p>
+  </div>
+</main>
+
+<footer class="footer">Protection Against Harassment &middot; Confidential &middot; Free &middot; 24/7</footer>
+
+<script src="../api.js"></script>
+<script>
+(function(){
+  let student=null;
+  try{student=JSON.parse(localStorage.getItem('currentStudent'))}catch(_){}
+  if(!student){location.href='index.html?mode=login';return}
+  const list=document.getElementById('caseList');
+  const empty=document.getElementById('emptyBox');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+  function render(items){
+    if(!items||items.length===0){empty.style.display='block';return}
+    items.forEach(r=>{
+      const rawDate=r.date||r.reportedAt||r.createdAt||new Date().toISOString();
+      const d=new Date(rawDate);
+      const caseId=r.caseId||r.id||'';
+      const status=r.status||'New';
+      const title=r.title||'Incident report';
+      const category=r.category||'';
+      const details=r.details||'';
+      const card=document.createElement('div');
+      card.className='case';
+      card.innerHTML=
+        '<div class="case-top"><span class="case-id">#'+esc(caseId)+'</span><span class="case-status">'+esc(status)+'</span></div>'+
+        '<div class="case-title">'+esc(title)+'</div>'+
+        '<div class="case-cat">Category: '+esc(category)+'</div>'+
+        '<div class="case-details">'+esc(details)+'</div>'+
+        '<div class="case-date">Submitted: '+d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})+'</div>';
+      list.appendChild(card);
+    });
+  }
+  // Backend first.
+  function mine(items){
+    if(!student) return items||[];
+    const sid=student.studentId||'';
+    const sem=(student.email||'').toLowerCase();
+    return (items||[]).filter(r=>{
+      const rs=String(r.studentId||'');
+      const re=String(r.studentEmail||'').toLowerCase();
+      return (sid&&rs===sid)||(re===sem);
+    });
+  }
+  SafeApi.reports('student='+encodeURIComponent(student.email||student.studentId||'')).then(function(items){
+    if(!items||!items.length){ // no row: fall back to local store, still matched by id or email
+      const local=JSON.parse(localStorage.getItem('reports'))||[];
+      render(mine(local));
+    } else {
+      render(mine(items));
+    }
+  }).catch(function(){
+    const reports=JSON.parse(localStorage.getItem('reports'))||[];
+    render(mine(reports));
+  });
+})();
+</script>
+</body>
+</html>
