@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "student/**", "use": "@vercel/static" },
+    { "src": "toolkit/**", "use": "@vercel/static" },
+    { "src": "api.js", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/student/(.*)", "dest": "/student/$1" }
+  ]
+}
